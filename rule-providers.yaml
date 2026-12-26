@@ -1,0 +1,82 @@
+rule-providers:
+  loon-ads:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/fwbw2333/loon-rules/main/ads.list
+    path: ./rules/loon-ads.list
+    interval: 86400
+  loon-speed:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/fwbw2333/loon-rules/main/speed.list
+    path: ./rules/loon-speed.list
+    interval: 86400
+  loon-ai:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/fwbw2333/loon-rules/main/ai.list
+    path: ./rules/loon-ai.list
+    interval: 86400
+  loon-dev:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/fwbw2333/loon-rules/main/dev.list
+    path: ./rules/loon-dev.list
+    interval: 86400
+  loon-sg:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/fwbw2333/loon-rules/main/sg.list
+    path: ./rules/loon-sg.list
+    interval: 86400
+  loon-media:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/fwbw2333/loon-rules/main/media.list
+    path: ./rules/loon-media.list
+    interval: 86400
+  loon-social:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/fwbw2333/loon-rules/main/social.list
+    path: ./rules/loon-social.list
+    interval: 86400
+  loon-google:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/fwbw2333/loon-rules/main/google.list
+    path: ./rules/loon-google.list
+    interval: 86400
+  loon-proxy:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/fwbw2333/loon-rules/main/proxy.list
+    path: ./rules/loon-proxy.list
+    interval: 86400
+  loon-direct:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/fwbw2333/loon-rules/main/direct.list
+    path: ./rules/loon-direct.list
+    interval: 86400
+rules:
+- RULE-SET,loon-ads,REJECT,no-resolve
+- RULE-SET,loon-speed,国际测速,no-resolve
+- RULE-SET,loon-ai,AI 服务,no-resolve
+- RULE-SET,loon-dev,开发服务,no-resolve
+- RULE-SET,loon-sg,新加坡低倍率,no-resolve
+- RULE-SET,loon-media,影音媒体,no-resolve
+- RULE-SET,loon-social,社交通讯,no-resolve
+- RULE-SET,loon-google,Google 服务,no-resolve
+- RULE-SET,loon-proxy,日常分流,no-resolve
+- RULE-SET,loon-direct,DIRECT,no-resolve

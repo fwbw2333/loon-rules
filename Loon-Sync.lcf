@@ -1,0 +1,77 @@
+# Loon • Routing only
+# Import your own node subscriptions locally before use.
+
+[General]
+allow-wifi-access = false
+sni-sniffing = true
+disable-stun = true
+udp-fallback-mode = REJECT
+dns-reject-mode = LoopbackIP
+domain-reject-mode = DNS
+test-timeout = 5
+
+[Proxy]
+
+
+[Remote Proxy]
+
+
+[Remote Filter]
+新加坡低倍率节点 = NameRegex, FilterKey = "(?i)^(?=.*(?:🇸🇬|新加坡|狮城|獅城|新国|新國|(?<![a-z])(?:sg|sgp|singapore)(?![a-z])))(?!.*(?:回国|回國|游戏|遊戲|校园|教育网|下载|下載|BT专用|游戏|不可用|到期|剩余|流量|通知|官网|官網|订阅|客服|测试专用|群组|维护|过期|故障|暂停|失效|🎮|(?<![a-z])(?:game|gaming|download|expire|traffic|expired|disabled)(?![a-z])|(?<![0-9.])(?:[2-9]|[1-9][0-9]+|1[.][1-9][0-9]*)(?:[.][0-9]+)?\s*(?:倍|[x×])))(?=.*(?:低倍|低倍率|(?<![0-9.])0[.](?:[0-4][0-9]*|50*)\s*(?:倍|[x×])|[x×]\s*0[.](?:[0-4][0-9]*|50*)(?![0-9]))).*$"
+美国稳选节点 = NameRegex, FilterKey = "(?i)^(?=.*(?:🇺🇸|美国|美國|洛杉矶|洛杉磯|旧金山|圣何塞|圣荷西|纽约|西雅图|芝加哥|达拉斯|(?<![a-z])(?:us|usa|united states|america|los angeles|san jose|seattle|lax|sfo|nyc)(?![a-z])))(?!.*(?:回国|回國|游戏|遊戲|校园|教育网|下载|下載|BT专用|游戏|不可用|到期|剩余|流量|通知|官网|官網|订阅|客服|测试专用|群组|维护|过期|故障|暂停|失效|🎮|(?<![a-z])(?:game|gaming|download|expire|traffic|expired|disabled)(?![a-z])|(?<![0-9.])(?:[2-9]|[1-9][0-9]+|1[.][1-9][0-9]*)(?:[.][0-9]+)?\s*(?:倍|[x×]))).*$"
+日本稳选节点 = NameRegex, FilterKey = "(?i)^(?=.*(?:🇯🇵|日本|東京|东京|大阪|埼玉|名古屋|福冈|福岡|(?<![a-z])(?:jp|jpn|japan|tokyo|osaka|nrt|hnd)(?![a-z])))(?!.*(?:回国|回國|游戏|遊戲|校园|教育网|下载|下載|BT专用|游戏|不可用|到期|剩余|流量|通知|官网|官網|订阅|客服|测试专用|群组|维护|过期|故障|暂停|失效|🎮|(?<![a-z])(?:game|gaming|download|expire|traffic|expired|disabled)(?![a-z])|(?<![0-9.])(?:[2-9]|[1-9][0-9]+|1[.][1-9][0-9]*)(?:[.][0-9]+)?\s*(?:倍|[x×]))).*$"
+台湾节点 = NameRegex, FilterKey = "^(?=.*((?i)🇨🇳|台湾|(\b(TW|TWN|Tai|Taiwan)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+日本节点 = NameRegex, FilterKey = "^(?=.*((?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|(\b(JP|JPN|Japan)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+美国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇺🇸|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|(\b(US|USA|United States)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+全球节点 = NameRegex, FilterKey = "^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|(?<!避免晚高峰)(?<!合适下载)使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$"
+
+[Proxy Group]
+国际测速 = select,全球手动策略,日常分流,美国均衡,日本均衡,新加坡低倍率,DIRECT,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/Speedtest.png
+AI 服务 = select,美国均衡,日本均衡,新加坡低倍率,美国手动策略,日本手动策略,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png
+Google 服务 = select,日本均衡,美国均衡,新加坡低倍率,全球手动策略,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/Google.png
+开发服务 = select,日本均衡,美国均衡,新加坡低倍率,全球手动策略,兜底后备策略,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/github.png
+影音媒体 = select,新加坡低倍率,日本均衡,美国均衡,全球手动策略,台湾时延优选,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/Streaming.png
+社交通讯 = select,日本均衡,新加坡低倍率,美国均衡,全球手动策略,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/Telegram.png
+日常分流 = select,日本均衡,新加坡低倍率,美国均衡,全球手动策略,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/Auto.png
+新加坡低倍率 = url-test,新加坡低倍率节点,interval = 300,tolerance = 60,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/SG.png
+美国均衡 = url-test,美国稳选节点,interval = 300,tolerance = 60,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/US.png
+日本均衡 = url-test,日本稳选节点,interval = 300,tolerance = 60,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/JP.png
+广告分流 = select,REJECT,DIRECT,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/Adblock.png
+日本手动策略 = select,日本节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/JP.png
+美国手动策略 = select,美国节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/US.png
+全球手动策略 = select,全球节点,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
+台湾时延优选 = url-test,台湾节点,interval = 180,tolerance = 60,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/TW.png
+日本时延优选 = select,兜底后备策略,日本手动策略,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/Urltest.png
+兜底后备策略 = fallback,日本均衡,美国均衡,新加坡低倍率,interval = 180,max-timeout = 3000,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/Final.png
+
+[Rule]
+FINAL,日本时延优选
+
+[Remote Rule]
+https://raw.githubusercontent.com/fwbw2333/loon-rules/main/ads.list, policy=广告分流, tag=分流补充 · ads, enabled=true
+https://raw.githubusercontent.com/fwbw2333/loon-rules/main/speed.list, policy=国际测速, tag=分流补充 · speed, enabled=true
+https://raw.githubusercontent.com/fwbw2333/loon-rules/main/ai.list, policy=AI 服务, tag=分流补充 · ai, enabled=true
+https://raw.githubusercontent.com/fwbw2333/loon-rules/main/dev.list, policy=开发服务, tag=分流补充 · dev, enabled=true
+https://raw.githubusercontent.com/fwbw2333/loon-rules/main/sg.list, policy=新加坡低倍率, tag=分流补充 · sg, enabled=true
+https://raw.githubusercontent.com/fwbw2333/loon-rules/main/media.list, policy=影音媒体, tag=分流补充 · media, enabled=true
+https://raw.githubusercontent.com/fwbw2333/loon-rules/main/social.list, policy=社交通讯, tag=分流补充 · social, enabled=true
+https://raw.githubusercontent.com/fwbw2333/loon-rules/main/google.list, policy=Google 服务, tag=分流补充 · google, enabled=true
+https://raw.githubusercontent.com/fwbw2333/loon-rules/main/proxy.list, policy=日常分流, tag=分流补充 · proxy, enabled=true
+https://raw.githubusercontent.com/fwbw2333/loon-rules/main/direct.list, policy=DIRECT, tag=分流补充 · direct, enabled=true
+https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-surge.txt, policy=广告分流, tag=广告域名 · anti-AD, enabled=true
+https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Loon.module, policy=广告分流, tag=广告补充 · AWAvenue, enabled=true
+https://kelee.one/Tool/Loon/Lsr/AI.lsr, policy=AI 服务, tag=AI, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/YouTube/YouTube.list, policy=影音媒体, tag=YouTube, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/GitHub/GitHub.list, policy=开发服务, tag=GitHub, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Discord/Discord.list, policy=社交通讯, tag=Discord, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Twitter/Twitter.list, policy=社交通讯, tag=X · Twitter, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Spotify/Spotify.list, policy=影音媒体, tag=Spotify, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/BiliBili/BiliBili.list, policy=DIRECT, tag=哔哩哔哩, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Steam/Steam.list, policy=DIRECT, tag=Steam, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Microsoft/Microsoft.list, policy=DIRECT, tag=微软服务, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Google/Google.list, policy=Google 服务, tag=Google 搜索, enabled=true
+https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr, policy=DIRECT, tag=CN REGION, enabled=true
+https://rule.kelee.one/Loon/Telegram.lsr, policy=社交通讯, tag=Telegram, enabled=true
+https://kelee.one/Tool/Loon/Lsr/TikTok.lsr, policy=新加坡低倍率, tag=TikTok, enabled=true
+https://kelee.one/Tool/Loon/Lsr/LAN_SPLITTER.lsr, policy=DIRECT, tag=LAN, enabled=true
+https://raw.githubusercontent.com/QuixoticHeart/rule-set/refs/heads/ruleset/loon/cn.list, policy=DIRECT, tag=国内域名 · CN, enabled=true
